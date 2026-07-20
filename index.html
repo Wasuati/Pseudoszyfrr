@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🔒</title>
+
+<style>
+
+body {
+    background:#111;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding:20px;
+}
+
+.logo {
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+
+textarea {
+
+    width:90%;
+    height:120px;
+    font-size:20px;
+    border-radius:15px;
+    padding:15px;
+    box-sizing:border-box;
+
+}
+
+
+button {
+
+    width:42%;
+    height:55px;
+    margin:8px;
+    font-size:18px;
+    border-radius:15px;
+    border:none;
+
+}
+
+
+.wynik {
+
+    background:#222;
+    width:90%;
+    min-height:120px;
+    margin:auto;
+    padding:15px;
+    border-radius:15px;
+    font-size:20px;
+    word-wrap:break-word;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="logo">
+🔒
+</div>
+
+
+
+<textarea id="tekst" placeholder="Wpisz lub wklej wiadomość"></textarea>
+
+
+<br>
+
+
+<button onclick="wklej()">
+📋 Wklej
+</button>
+
+
+<button onclick="szyfruj()">
+🔐 Szyfruj
+</button>
+
+
+<button onclick="odszyfruj()">
+🔓 Odszyfruj
+</button>
+
+
+
+<h3>Wynik</h3>
+
+
+<div class="wynik" id="wynik">
+
+</div>
+
+
+<br>
+
+
+<button onclick="kopiuj()">
+📄 Kopiuj
+</button>
+
+
+
+<script>
+
+
+let alfabet="abcdefghijklmnopqrstuvwxyz";
+
+
+
+function bezPolskich(t){
+
+return t
+.toLowerCase()
+.replaceAll("ą","a")
+.replaceAll("ć","c")
+.replaceAll("ę","e")
+.replaceAll("ł","l")
+.replaceAll("ń","n")
+.replaceAll("ó","o")
+.replaceAll("ś","s")
+.replaceAll("ź","z")
+.replaceAll("ż","z");
+
+}
+
+
+
+function zmien(tekst, liczba){
+
+
+tekst=bezPolskich(tekst);
+
+
+let wynik="";
+
+
+for(let litera of tekst){
+
+
+let miejsce=alfabet.indexOf(litera);
+
+
+if(miejsce==-1){
+
+wynik+=litera;
+
+}
+
+else{
+
+wynik+=alfabet[(miejsce+liczba+26)%26];
+
+}
+
+
+}
+
+
+return wynik;
+
+}
+
+
+
+function szyfruj(){
+
+let t=document.getElementById("tekst").value;
+
+document.getElementById("wynik").innerText=
+zmien(t,1);
+
+}
+
+
+
+function odszyfruj(){
+
+let t=document.getElementById("tekst").value;
+
+document.getElementById("wynik").innerText=
+zmien(t,-1);
+
+}
+
+
+
+async function kopiuj(){
+
+let tekst=document.getElementById("wynik").innerText;
+
+await navigator.clipboard.writeText(tekst);
+
+alert("Skopiowano");
+
+}
+
+
+
+async function wklej(){
+
+let tekst=await navigator.clipboard.readText();
+
+document.getElementById("tekst").value=tekst;
+
+}
+
+
+</script>
+
+
+</body>
+</html>
